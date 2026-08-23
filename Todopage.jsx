@@ -5,6 +5,10 @@ export default function TodoPage() {
   const [itemDescription, setItemDescription] = useState('');
   // Added Item ID state
   const [itemId, setItemId] = useState('');
+  // Added Item UUID state
+const [itemUuid, setItemUuid] = useState('');
+  // Added Item Hash state
+const [itemHash, setItemHash] = useState('');
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -13,13 +17,16 @@ export default function TodoPage() {
       const response = await fetch('http://localhost:5000/submittodoitem', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ itemName, itemDescription, itemId }),
+        body: JSON.stringify({ itemName, itemDescription, itemId, itemUuid, itemHash }),
       });
       
       if (response.ok) {
         alert('To-Do item submitted successfully!');
         setItemName('');
         setItemDescription('');
+        setItemId('');
+        setItemUuid('');
+        setItemHash('');
       } else {
         alert('Failed to submit item.');
       }
@@ -57,6 +64,18 @@ export default function TodoPage() {
           <label>Item ID:</label>
           <input type="text" value={itemId} onChange={(e) => setItemId(e.target.value)} required />
           </div>
+          
+        {/* Item UUID Field */}
+        <div style={{ marginTop: '10px' }}>
+          <label>Item UUID:</label>
+          <input type="text" value={itemUuid} onChange={(e) => setItemUuid(e.target.value)} required />
+        </div>
+        {/* Item Hash Field */}
+        <div style={{ marginTop: '10px' }}>
+          <label>Item Hash:</label>
+          <input type="text" value={itemHash} onChange={(e) => setItemHash(e.target.value)} required />
+        </div>
+
         <button type="submit" style={{ padding: '10px 15px' }}>Submit</button>
       </form>
     </div>
