@@ -3,6 +3,8 @@ import React, { useState } from 'react';
 export default function TodoPage() {
   const [itemName, setItemName] = useState('');
   const [itemDescription, setItemDescription] = useState('');
+  // Added Item ID state
+  const [itemId, setItemId] = useState('');
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -11,7 +13,7 @@ export default function TodoPage() {
       const response = await fetch('http://localhost:5000/submittodoitem', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ itemName, itemDescription }),
+        body: JSON.stringify({ itemName, itemDescription, itemId }),
       });
       
       if (response.ok) {
@@ -49,6 +51,12 @@ export default function TodoPage() {
             style={{ width: '100%', padding: '8px' }}
           />
         </div>
+
+        {/* Item ID Field */}
+        <div style={{ marginTop: '10px' }}>
+          <label>Item ID:</label>
+          <input type="text" value={itemId} onChange={(e) => setItemId(e.target.value)} required />
+          </div>
         <button type="submit" style={{ padding: '10px 15px' }}>Submit</button>
       </form>
     </div>
